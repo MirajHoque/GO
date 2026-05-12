@@ -1,22 +1,39 @@
-/*
-package declartion: this program builds into a excutable go program
-Declare this file belongs to main package
-Every go file will be part of a package(collection of files and code)
-main: tells go compiler code should be compiled into a executable program at the end
-
-	      go will create standalone executable file if we chose to build the app and running the file
-				will start our program
-*/
 package main
 
-// formating string and printing messages
 import "fmt"
 
-/*
-single entry point of the app, go will automatically fire the funciton when run the program.
-
-	there must be only one main function in the app
-*/
 func main() {
-	fmt.Println("Hello, world")
+	//strings
+	var first_name string = "Ashraful Hoque"
+	//automatically infer the type
+	var last_name = "Miraj"
+	var alias string
+
+	fmt.Println(first_name, last_name, alias)
+	first_name = "zabir"
+	alias = "Hoque"
+
+	fmt.Println(first_name, last_name, alias)
+
+	// shorthand of declare variable, can't use outside function
+	surname := "Mr"
+	fmt.Println(surname)
+
+	// ints
+	var ageOne int = 20
+	var ageTwo = 30
+	ageThree := 40
+	fmt.Println(ageOne, ageTwo, ageThree)
+
+	// bits and memory
+	var numONe int16 = 215
+	var numthree uint8 = 25
+
+	fmt.Println(numONe, numthree)
+
+	//float
+	var scoreOne float32 = 25.98
+	var scoreTwo float64 = 8888844555565666.54444
+
+	fmt.Println(scoreOne, scoreTwo)
 }
