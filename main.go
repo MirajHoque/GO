@@ -5,35 +5,35 @@ import (
 )
 
 func main() {
-	//arraies of 3 items
-	//var ages [3] int = [3]int{20, 25, 30}
-	var ages = [3]int{20, 25, 30}
-	names := [4]string{"zara", "zabir", "zaifa", "samira"}
-	names[1] = "ayan"
+	x := 0
+	// while loop but in go use for keyword
+	// for keyword for for loop, while loop
 
-	fmt.Println(ages, len(ages))
-	fmt.Println(names, len(names))
+	//while in go| while x is less than 5
+	for x < 5 {
+		fmt.Println("value of x is:", x)
+		x++
+	}
 
-	//slices (use array under the hood)
-	// not fixed length
-	var scores = []int{10, 20, 30}
-	scores[2] = 50
-	//append(scores, 85) //return new slices
+	// for loop
+	for i := 0; i < 5; i++ {
+		fmt.Println("value of i is:", i)
+	}
 
-	scores = append(scores, 85) //automatically return new slices and new slice assigned to score
+	// cycle through slice
+	names := []string{"mita", "miraj", "mila"}
 
-	fmt.Println(scores, len(scores))
+	for i := 0; i < len(names); i++ {
+		fmt.Println(names[i])
+	}
 
-	//slice ranges
-	// way to get a range of elements form an existing array of slice and store them in new slice
+	for index, value := range names {
+		fmt.Printf("the value at index %v is %v \n", index, value)
+	}
 
-	rangeOne := names[1:3]  //postion 1 to 3(inclusive to first number but not second)
-	rangeTwo := names[2:]   // position 2 to end
-	rangeThree := names[:3] // start to 3
-
-	fmt.Println(rangeOne, rangeTwo, rangeThree)
-
-	rangeOne = append(rangeOne, "someone")
-	fmt.Println(rangeOne)
+	//cycle thorugh value
+	for _, value := range names {
+		fmt.Printf("the value is %v \n", value)
+	}
 
 }
