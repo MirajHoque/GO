@@ -2,38 +2,38 @@ package main
 
 import (
 	"fmt"
+	"math"
 )
 
+func sayGreeting(n string) {
+	fmt.Printf("Good Morning %v \n", n)
+}
+
+func sayBye(n string) {
+	fmt.Printf("Goodbye %v \n", n)
+}
+
+// funciton as argumnet
+func cycleName(n []string, f func(string)) {
+	for _, v := range n {
+		f(v)
+	}
+}
+
+// float64 before {}: return type
+func circleArea(r float64) float64 {
+	return math.Pi * r * r
+}
+
 func main() {
-	x := 0
-	// while loop but in go use for keyword
-	// for keyword for for loop, while loop
+	sayGreeting("mita")
+	sayBye("miraj")
+	cycleName([]string{"mita", "miraj", "mila"}, sayGreeting)
+	cycleName([]string{"mita", "miraj", "mila"}, sayBye)
 
-	//while in go| while x is less than 5
-	for x < 5 {
-		fmt.Println("value of x is:", x)
-		x++
-	}
+	a1 := circleArea(10.5)
+	a2 := circleArea(15)
 
-	// for loop
-	for i := 0; i < 5; i++ {
-		fmt.Println("value of i is:", i)
-	}
-
-	// cycle through slice
-	names := []string{"mita", "miraj", "mila"}
-
-	for i := 0; i < len(names); i++ {
-		fmt.Println(names[i])
-	}
-
-	for index, value := range names {
-		fmt.Printf("the value at index %v is %v \n", index, value)
-	}
-
-	//cycle thorugh value
-	for _, value := range names {
-		fmt.Printf("the value is %v \n", value)
-	}
-
+	fmt.Println(a1, a2)
+	fmt.Printf("circle 1 is %0.3f and circle 2 is %0.3f", a1, a2)
 }
