@@ -1,39 +1,39 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
 func main() {
-	//strings
-	var first_name string = "Ashraful Hoque"
-	//automatically infer the type
-	var last_name = "Miraj"
-	var alias string
+	//arraies of 3 items
+	//var ages [3] int = [3]int{20, 25, 30}
+	var ages = [3]int{20, 25, 30}
+	names := [4]string{"zara", "zabir", "zaifa", "samira"}
+	names[1] = "ayan"
 
-	fmt.Println(first_name, last_name, alias)
-	first_name = "zabir"
-	alias = "Hoque"
+	fmt.Println(ages, len(ages))
+	fmt.Println(names, len(names))
 
-	fmt.Println(first_name, last_name, alias)
+	//slices (use array under the hood)
+	// not fixed length
+	var scores = []int{10, 20, 30}
+	scores[2] = 50
+	//append(scores, 85) //return new slices
 
-	// shorthand of declare variable, can't use outside function
-	surname := "Mr"
-	fmt.Println(surname)
+	scores = append(scores, 85) //automatically return new slices and new slice assigned to score
 
-	// ints
-	var ageOne int = 20
-	var ageTwo = 30
-	ageThree := 40
-	fmt.Println(ageOne, ageTwo, ageThree)
+	fmt.Println(scores, len(scores))
 
-	// bits and memory
-	var numONe int16 = 215
-	var numthree uint8 = 25
+	//slice ranges
+	// way to get a range of elements form an existing array of slice and store them in new slice
 
-	fmt.Println(numONe, numthree)
+	rangeOne := names[1:3]  //postion 1 to 3(inclusive to first number but not second)
+	rangeTwo := names[2:]   // position 2 to end
+	rangeThree := names[:3] // start to 3
 
-	//float
-	var scoreOne float32 = 25.98
-	var scoreTwo float64 = 8888844555565666.54444
+	fmt.Println(rangeOne, rangeTwo, rangeThree)
 
-	fmt.Println(scoreOne, scoreTwo)
+	rangeOne = append(rangeOne, "someone")
+	fmt.Println(rangeOne)
+
 }
