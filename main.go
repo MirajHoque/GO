@@ -5,6 +5,7 @@ import "fmt"
 func main() {
 	myBill := newBill("miraj's bills")
 
-	fmt.Println(myBill)
+	// format function is attched to the bills type
+	fmt.Println(myBill.format())
 
 }
