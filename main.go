@@ -4,35 +4,42 @@ import (
 	"fmt"
 )
 
+/* reuglar funciton without pointer
+func updateName(x string) {
+	x = "mila"
+}
+*/
+
+// in this function we are going to accept a pointer to string
+/*
+	A pointer to string doesn’t hold the string itself,
+	but rather the memory address where the string value is stored.
+*/
+//the function doesn’t get the string itself, it gets the location in memory where the string lives.
+func updateName(x *string) {
+	//Dereference its using string
+	// get the pointer see whats it pointing to and dereference it to get the value in particular block
+	*x = "mila"
+}
+
 func main() {
-	// made up key and valu pairs
-	// key string and value float64
-	menu := map[string]float64{
-		"soup":    4.99,
-		"pie":     7.99,
-		"sald":    6.99,
-		"pudding": 3.55,
-	}
+	name := "mita"
 
-	fmt.Println(menu)
-	fmt.Println(menu["pie"])
+	//When we pass values into function go copies that value
+	// and places this into another block(memory location) where's the funcitons runs.
+	//this function would return mita.
+	//updateName(name)
 
-	// looping maps
-	for key, value := range menu {
-		fmt.Println(key, "-", value)
-	}
+	//fmt.Println("memory address of name is:", &name)
 
-	//ints as a key
-	phonebook := map[int]string{
-		123: "mita",
-		456: "miraj",
-		789: "mila",
-	}
+	//variable storing the memory locaiton of variable name though m has its own memory location
+	m := &name
+	fmt.Println("memory address:", m)
+	fmt.Println("value at memeory address:", *m)
 
-	fmt.Println(phonebook)
-	fmt.Println(phonebook[123])
-
-	phonebook[456] = "samira"
-	fmt.Println(phonebook)
+	fmt.Println(name)
+	// pass pointer in the function
+	updateName(m)
+	fmt.Println(name)
 
 }
